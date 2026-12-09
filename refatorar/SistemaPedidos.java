@@ -18,27 +18,18 @@ import java.util.List;
 import java.util.Locale;
 
 class Pedido {
-    public String nome;
-    public String email;
-    public String cpf;
-    public String rua;
-    public String cidade;
-    public String cep;
+    public Cliente cliente;
+    public Endereco endereco;
     public Categoria categoria;
     public int quantidade;
     public double precoUnitario;
     public Entrega entrega;
     public Pagamento pagamento;
 
-    public Pedido(String nome, String email, String cpf, String rua, String cidade,
-                  String cep, Categoria categoria, int quantidade, double precoUnitario,
+    public Pedido(Cliente cliente, Endereco endereco, Categoria categoria, int quantidade, double precoUnitario,
                   Entrega entrega, Pagamento pagamento) {
-        this.nome = nome;
-        this.email = email;
-        this.cpf = cpf;
-        this.rua = rua;
-        this.cidade = cidade;
-        this.cep = cep;
+        this.cliente = cliente;
+        this.endereco = endereco;
         this.categoria = categoria;
         this.quantidade = quantidade;
         this.precoUnitario = precoUnitario;
@@ -52,13 +43,12 @@ public class SistemaPedidos {
     private double ultimoTotal;
     private String ultimoCliente;
 
-    public void cadastrarPedido(String nome, String email, String cpf, String rua,
-                                String cidade, String cep, Categoria categoria, int quantidade,
+    public void cadastrarPedido(Cliente cliente, Endereco endereco, Categoria categoria, int quantidade,
                                 double precoUnitario, Entrega entrega, Pagamento pagamento) {
-        Pedido p = new Pedido(nome, email, cpf, rua, cidade, cep, categoria,
+        Pedido p = new Pedido(cliente, endereco, categoria,
                               quantidade, precoUnitario, entrega, pagamento);
         pedidos.add(p);
-        System.out.println("Pedido cadastrado: " + nome);
+        System.out.println("Pedido cadastrado: " + cliente.getNome());
     }
 
     public void processarPedido(Pedido pedido) {
@@ -70,7 +60,7 @@ public class SistemaPedidos {
             System.out.println("Preco invalido");
             return;
         }
-        if (pedido.nome == null || pedido.nome.isEmpty()) {
+        if (pedido.cliente.getNome() == null || pedido.cliente.getNome().isEmpty()) {
             System.out.println("Cliente invalido");
             return;
         }
@@ -82,7 +72,7 @@ public class SistemaPedidos {
 
         double total = subtotal - desconto + frete + taxa;
         ultimoTotal = total;
-        ultimoCliente = pedido.nome;
+        ultimoCliente = pedido.cliente.getNome();
         System.out.println("Processando pedido de " + ultimoCliente);
         System.out.printf(Locale.US, "Subtotal: %.2f%n", subtotal);
         System.out.printf(Locale.US, "Desconto: %.2f%n", desconto);
@@ -98,29 +88,24 @@ public class SistemaPedidos {
         double taxa = pedido.pagamento.calcularTaxa(subtotal);
 
         double total = subtotal - desconto + frete + taxa;
-        System.out.printf(Locale.US, "RESUMO de %s: %.2f%n", pedido.nome, total);
+        System.out.printf(Locale.US, "RESUMO de %s: %.2f%n", pedido.cliente.getNome(), total);
     }
 
     public void enviarConfirmacao(Pedido pedido) {
-        System.out.println("CLIENTE: " + pedido.nome);
-        System.out.println("EMAIL: " + pedido.email);
-        System.out.println("CPF: " + pedido.cpf);
-        System.out.println("ENDERECO: " + pedido.rua + ", " + pedido.cidade + " - " + pedido.cep);
-        System.out.println("Confirmacao enviada para " + pedido.email);
+        pedido.cliente.imprimeDados();
+        pedido.endereco.imprimeEndereco();
+        System.out.println("Confirmacao enviada para " + pedido.cliente.getEmail());
     }
 
     public void gerarEtiqueta(Pedido pedido) {
-        System.out.println("CLIENTE: " + pedido.nome);
-        System.out.println("EMAIL: " + pedido.email);
-        System.out.println("CPF: " + pedido.cpf);
-        System.out.println("ENDERECO: " + pedido.rua + ", " + pedido.cidade + " - " + pedido.cep);
+        pedido.cliente.imprimeDados();
+        pedido.endereco.imprimeEndereco();
         System.out.println("Etiqueta gerada");
     }
 
-    public void simularPedido(String nome, String email, String cpf, String rua,
-                              String cidade, String cep, Categoria categoria, int quantidade,
+    public void simularPedido(Cliente cliente, Endereco endereco, Categoria categoria, int quantidade,
                               double precoUnitario, Entrega entrega, Pagamento pagamento) {
-        Pedido p = new Pedido(nome, email, cpf, rua, cidade, cep, categoria,
+        Pedido p = new Pedido(cliente, endereco, categoria,
                               quantidade, precoUnitario, entrega, pagamento);
         processarPedido(p);
     }
@@ -144,10 +129,16 @@ public class SistemaPedidos {
         Pagamento Cartao = new Cartao();
         Pagamento Boleto = new Boleto();
 
-        sistema.cadastrarPedido("Ana", "ana@example.com", "123", "Rua das Flores",
-                "Sao Carlos", "13560-000", Livro, 2, 100.0, expressa, Cartao);
-        sistema.cadastrarPedido("Bruno", "bruno@example.com", "456", "Rua Central",
-                "Araraquara", "14800-000", Eletronico, 1, 1200.0, normal, PIX);
+        Cliente Ana = new Cliente("Ana", "ana@example.com", "123");
+        Endereco enderecoAna = new Endereco("Rua das Flores",
+                "Sao Carlos", "13560-000");
+
+        Cliente Bruno = new Cliente("Bruno", "bruno@example.com", "456");
+        Endereco enderecoBruno = new Endereco("Rua Central",
+                "Araraquara", "14800-000");
+
+        sistema.cadastrarPedido(Ana, enderecoAna, Livro, 2, 100.0, expressa, Cartao);
+        sistema.cadastrarPedido(Bruno, enderecoBruno, Eletronico, 1, 1200.0, normal, PIX);
         for (Pedido pedido : sistema.pedidos) {
             sistema.processarPedido(pedido);
             sistema.imprimirResumo(pedido);
