@@ -11,14 +11,14 @@ class Pedido {
     public String rua;
     public String cidade;
     public String cep;
-    public String categoria;
+    public Categoria categoria;
     public int quantidade;
     public double precoUnitario;
     public String entrega;
     public String pagamento;
 
     public Pedido(String nome, String email, String cpf, String rua, String cidade,
-                  String cep, String categoria, int quantidade, double precoUnitario,
+                  String cep, Categoria categoria, int quantidade, double precoUnitario,
                   String entrega, String pagamento) {
         this.nome = nome;
         this.email = email;
@@ -40,7 +40,7 @@ public class SistemaPedidos {
     private String ultimoCliente;
 
     public void cadastrarPedido(String nome, String email, String cpf, String rua,
-                                String cidade, String cep, String categoria, int quantidade,
+                                String cidade, String cep, Categoria categoria, int quantidade,
                                 double precoUnitario, String entrega, String pagamento) {
         Pedido p = new Pedido(nome, email, cpf, rua, cidade, cep, categoria,
                               quantidade, precoUnitario, entrega, pagamento);
@@ -63,14 +63,7 @@ public class SistemaPedidos {
         }
 
         double subtotal = pedido.quantidade * pedido.precoUnitario;
-        double desconto = 0;
-        if (pedido.categoria.equals("LIVRO")) {
-            desconto = subtotal * 0.10;
-        } else if (pedido.categoria.equals("ELETRONICO")) {
-            desconto = subtotal * 0.05;
-        } else if (pedido.categoria.equals("ROUPA")) {
-            desconto = subtotal * 0.02;
-        }
+        double desconto = pedido.categoria.calculaDesconto(subtotal);
 
         double frete = 0;
         if (pedido.entrega.equals("EXPRESSA")) {
@@ -103,14 +96,8 @@ public class SistemaPedidos {
 
     public void imprimirResumo(Pedido pedido) {
         double subtotal = pedido.quantidade * pedido.precoUnitario;
-        double desconto = 0;
-        if (pedido.categoria.equals("LIVRO")) {
-            desconto = subtotal * 0.10;
-        } else if (pedido.categoria.equals("ELETRONICO")) {
-            desconto = subtotal * 0.05;
-        } else if (pedido.categoria.equals("ROUPA")) {
-            desconto = subtotal * 0.02;
-        }
+        double desconto = pedido.categoria.calculaDesconto(subtotal);
+
         double frete = 0;
         if (pedido.entrega.equals("EXPRESSA")) {
             frete = 30;
@@ -148,7 +135,7 @@ public class SistemaPedidos {
     }
 
     public void simularPedido(String nome, String email, String cpf, String rua,
-                              String cidade, String cep, String categoria, int quantidade,
+                              String cidade, String cep, Categoria categoria, int quantidade,
                               double precoUnitario, String entrega, String pagamento) {
         Pedido p = new Pedido(nome, email, cpf, rua, cidade, cep, categoria,
                               quantidade, precoUnitario, entrega, pagamento);
@@ -161,10 +148,13 @@ public class SistemaPedidos {
 
     public static void main(String[] args) {
         SistemaPedidos sistema = new SistemaPedidos();
+        Categoria Livro = new CategoriaLivro();
+        Categoria Eletronico = new CategoriaEletronico();
+        Categoria Roupa = new CategoriaRoupa();
         sistema.cadastrarPedido("Ana", "ana@example.com", "123", "Rua das Flores",
-                "Sao Carlos", "13560-000", "LIVRO", 2, 100.0, "EXPRESSA", "CARTAO");
+                "Sao Carlos", "13560-000", Livro, 2, 100.0, "EXPRESSA", "CARTAO");
         sistema.cadastrarPedido("Bruno", "bruno@example.com", "456", "Rua Central",
-                "Araraquara", "14800-000", "ELETRONICO", 1, 1200.0, "NORMAL", "PIX");
+                "Araraquara", "14800-000", Eletronico, 1, 1200.0, "NORMAL", "PIX");
         for (Pedido pedido : sistema.pedidos) {
             sistema.processarPedido(pedido);
             sistema.imprimirResumo(pedido);

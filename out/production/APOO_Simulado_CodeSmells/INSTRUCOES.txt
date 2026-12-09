@@ -1,0 +1,27 @@
+APOO - SIMULADO DA PARTE 2
+==========================
+1. O arquivo original/SistemaPedidos.java e a referencia. NAO MODIFIQUE.
+2. Trabalhe apenas no arquivo refatorar/SistemaPedidos.java.
+3. Identifique pelo menos 10 OCORRENCIAS de Code Smells, de ao menos 5 TIPOS.
+4. Registre nome do smell, linhas e justificativa em uma tabela de sua preferencia.
+5. Refatore preservando as saidas e as regras de calculo.
+6. Faca um commit por refatoracao logica no Git.
+
+Como compilar (Java 17+), no terminal dentro da pasta principal:
+  javac -encoding UTF-8 -d out original/SistemaPedidos.java refatorar/SistemaPedidos.java
+
+Como executar a versao original:
+  java -cp out original.SistemaPedidos
+
+Como executar a versao para refatorar:
+  java -cp out refatorar.SistemaPedidos
+
+Os dois programas devem produzir a mesma saida apos a refatoracao.
+
+No Windows, use:
+  java -cp out original.SistemaPedidos > original.txt
+  java -cp out refatorar.SistemaPedidos > refatorado.txt
+  fc original.txt refatorado.txt
+
+DICA: para consultar linhas, no IntelliJ pressione Ctrl+G para ir a uma linha.
+Nao modifique o arquivo original enquanto trabalha.
