@@ -17,37 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-class Pedido {
-    public Cliente cliente;
-    public Endereco endereco;
-    public Categoria categoria;
-    public int quantidade;
-    public double precoUnitario;
-    public Entrega entrega;
-    public Pagamento pagamento;
-
-    public Pedido(Cliente cliente, Endereco endereco, Categoria categoria, int quantidade, double precoUnitario,
-                  Entrega entrega, Pagamento pagamento) {
-        this.cliente = cliente;
-        this.endereco = endereco;
-        this.categoria = categoria;
-        this.quantidade = quantidade;
-        this.precoUnitario = precoUnitario;
-        this.entrega = entrega;
-        this.pagamento = pagamento;
-    }
-
-    public void imprimirResumo() {
-        double subtotal = this.quantidade * this.precoUnitario;
-        double desconto = this.categoria.calculaDesconto(subtotal);
-        double frete = this.entrega.calculaFrete();
-        double taxa = this.pagamento.calcularTaxa(subtotal);
-
-        double total = subtotal - desconto + frete + taxa;
-        System.out.printf(Locale.US, "RESUMO de %s: %.2f%n", this.cliente.getNome(), total);
-    }
-}
-
 public class SistemaPedidos {
     private final List<Pedido> pedidos = new ArrayList<>();
     private double ultimoTotal;
