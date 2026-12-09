@@ -52,16 +52,7 @@ public class SistemaPedidos {
     }
 
     public void processarPedido(Pedido pedido) {
-        if (pedido.quantidade <= 0) {
-            System.out.println("Quantidade invalida");
-            return;
-        }
-        if (pedido.precoUnitario < 0) {
-            System.out.println("Preco invalido");
-            return;
-        }
-        if (pedido.cliente.getNome() == null || pedido.cliente.getNome().isEmpty()) {
-            System.out.println("Cliente invalido");
+        if(!validaPedido(pedido)){
             return;
         }
 
@@ -70,8 +61,7 @@ public class SistemaPedidos {
         double frete = pedido.entrega.calculaFrete();
         double taxa = pedido.pagamento.calcularTaxa(subtotal);
 
-        double total = subtotal - desconto + frete + taxa;
-        ultimoTotal = total;
+        ultimoTotal = subtotal - desconto + frete + taxa;;
         ultimoCliente = pedido.cliente.getNome();
         System.out.println("Processando pedido de " + ultimoCliente);
         System.out.printf(Locale.US, "Subtotal: %.2f%n", subtotal);
@@ -79,6 +69,22 @@ public class SistemaPedidos {
         System.out.printf(Locale.US, "Frete: %.2f%n", frete);
         System.out.printf(Locale.US, "Taxa: %.2f%n", taxa);
         System.out.printf(Locale.US, "Total: %.2f%n", ultimoTotal);
+    }
+
+    public boolean validaPedido(Pedido pedido){
+        if (pedido.quantidade <= 0) {
+            System.out.println("Quantidade invalida");
+            return false;
+        }
+        if (pedido.precoUnitario < 0) {
+            System.out.println("Preco invalido");
+            return false;
+        }
+        if (pedido.cliente.getNome() == null || pedido.cliente.getNome().isEmpty()) {
+            System.out.println("Cliente invalido");
+            return false;
+        }
+        return true;
     }
 
     public void imprimirResumo(Pedido pedido) {
