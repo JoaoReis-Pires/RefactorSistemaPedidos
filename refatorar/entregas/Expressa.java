@@ -1,4 +1,4 @@
-package refatorar.entrega;
+package refatorar.entregas;
 
 public class Expressa implements Entrega{
     @Override

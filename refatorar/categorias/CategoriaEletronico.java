@@ -1,6 +1,6 @@
-package refatorar;
+package refatorar.categorias;
 
-public class CategoriaRoupa implements Categoria{
+public class CategoriaEletronico implements Categoria {
     @Override
     public Double calculaDesconto(double subtotal) {
         return subtotal * 0.05;

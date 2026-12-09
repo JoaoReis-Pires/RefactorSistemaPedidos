@@ -1,9 +1,13 @@
 package refatorar;
 
-import refatorar.entrega.Entrega;
-import refatorar.entrega.Expressa;
-import refatorar.entrega.Normal;
-import refatorar.entrega.Retirada;
+import refatorar.categorias.Categoria;
+import refatorar.categorias.CategoriaEletronico;
+import refatorar.categorias.CategoriaLivro;
+import refatorar.categorias.CategoriaRoupa;
+import refatorar.entregas.Entrega;
+import refatorar.entregas.Expressa;
+import refatorar.entregas.Normal;
+import refatorar.entregas.Retirada;
 
 import java.util.ArrayList;
 import java.util.List;
