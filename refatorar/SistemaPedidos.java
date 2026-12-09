@@ -36,6 +36,16 @@ class Pedido {
         this.entrega = entrega;
         this.pagamento = pagamento;
     }
+
+    public void imprimirResumo() {
+        double subtotal = this.quantidade * this.precoUnitario;
+        double desconto = this.categoria.calculaDesconto(subtotal);
+        double frete = this.entrega.calculaFrete();
+        double taxa = this.pagamento.calcularTaxa(subtotal);
+
+        double total = subtotal - desconto + frete + taxa;
+        System.out.printf(Locale.US, "RESUMO de %s: %.2f%n", this.cliente.getNome(), total);
+    }
 }
 
 public class SistemaPedidos {
@@ -85,16 +95,6 @@ public class SistemaPedidos {
             return false;
         }
         return true;
-    }
-
-    public void imprimirResumo(Pedido pedido) {
-        double subtotal = pedido.quantidade * pedido.precoUnitario;
-        double desconto = pedido.categoria.calculaDesconto(subtotal);
-        double frete = pedido.entrega.calculaFrete();
-        double taxa = pedido.pagamento.calcularTaxa(subtotal);
-
-        double total = subtotal - desconto + frete + taxa;
-        System.out.printf(Locale.US, "RESUMO de %s: %.2f%n", pedido.cliente.getNome(), total);
     }
 
     public void enviarConfirmacao(Pedido pedido) {
@@ -147,7 +147,7 @@ public class SistemaPedidos {
         sistema.cadastrarPedido(Bruno, enderecoBruno, Eletronico, 1, 1200.0, normal, PIX);
         for (Pedido pedido : sistema.pedidos) {
             sistema.processarPedido(pedido);
-            sistema.imprimirResumo(pedido);
+            pedido.imprimirResumo();
             sistema.enviarConfirmacao(pedido);
             sistema.gerarEtiqueta(pedido);
             System.out.println("---");
