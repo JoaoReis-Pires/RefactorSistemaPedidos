@@ -1,5 +1,10 @@
 package refatorar;
 
+import refatorar.entrega.Entrega;
+import refatorar.entrega.Expressa;
+import refatorar.entrega.Normal;
+import refatorar.entrega.Retirada;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -14,12 +19,12 @@ class Pedido {
     public Categoria categoria;
     public int quantidade;
     public double precoUnitario;
-    public String entrega;
+    public Entrega entrega;
     public String pagamento;
 
     public Pedido(String nome, String email, String cpf, String rua, String cidade,
                   String cep, Categoria categoria, int quantidade, double precoUnitario,
-                  String entrega, String pagamento) {
+                  Entrega entrega, String pagamento) {
         this.nome = nome;
         this.email = email;
         this.cpf = cpf;
@@ -41,7 +46,7 @@ public class SistemaPedidos {
 
     public void cadastrarPedido(String nome, String email, String cpf, String rua,
                                 String cidade, String cep, Categoria categoria, int quantidade,
-                                double precoUnitario, String entrega, String pagamento) {
+                                double precoUnitario, Entrega entrega, String pagamento) {
         Pedido p = new Pedido(nome, email, cpf, rua, cidade, cep, categoria,
                               quantidade, precoUnitario, entrega, pagamento);
         pedidos.add(p);
@@ -65,14 +70,7 @@ public class SistemaPedidos {
         double subtotal = pedido.quantidade * pedido.precoUnitario;
         double desconto = pedido.categoria.calculaDesconto(subtotal);
 
-        double frete = 0;
-        if (pedido.entrega.equals("EXPRESSA")) {
-            frete = 30;
-        } else if (pedido.entrega.equals("NORMAL")) {
-            frete = 15;
-        } else if (pedido.entrega.equals("RETIRADA")) {
-            frete = 0;
-        }
+        double frete = pedido.entrega.calculaFrete();
 
         double taxa = 0;
         if (pedido.pagamento.equals("CARTAO")) {
@@ -98,14 +96,8 @@ public class SistemaPedidos {
         double subtotal = pedido.quantidade * pedido.precoUnitario;
         double desconto = pedido.categoria.calculaDesconto(subtotal);
 
-        double frete = 0;
-        if (pedido.entrega.equals("EXPRESSA")) {
-            frete = 30;
-        } else if (pedido.entrega.equals("NORMAL")) {
-            frete = 15;
-        } else if (pedido.entrega.equals("RETIRADA")) {
-            frete = 0;
-        }
+        double frete = pedido.entrega.calculaFrete();
+
         double taxa = 0;
         if (pedido.pagamento.equals("CARTAO")) {
             taxa = subtotal * 0.03;
@@ -136,7 +128,7 @@ public class SistemaPedidos {
 
     public void simularPedido(String nome, String email, String cpf, String rua,
                               String cidade, String cep, Categoria categoria, int quantidade,
-                              double precoUnitario, String entrega, String pagamento) {
+                              double precoUnitario, Entrega entrega, String pagamento) {
         Pedido p = new Pedido(nome, email, cpf, rua, cidade, cep, categoria,
                               quantidade, precoUnitario, entrega, pagamento);
         processarPedido(p);
@@ -148,13 +140,19 @@ public class SistemaPedidos {
 
     public static void main(String[] args) {
         SistemaPedidos sistema = new SistemaPedidos();
+
         Categoria Livro = new CategoriaLivro();
         Categoria Eletronico = new CategoriaEletronico();
         Categoria Roupa = new CategoriaRoupa();
+
+        Entrega expressa = new Expressa();
+        Entrega normal = new Normal();
+        Entrega retirada = new Retirada();
+
         sistema.cadastrarPedido("Ana", "ana@example.com", "123", "Rua das Flores",
-                "Sao Carlos", "13560-000", Livro, 2, 100.0, "EXPRESSA", "CARTAO");
+                "Sao Carlos", "13560-000", Livro, 2, 100.0, expressa, "CARTAO");
         sistema.cadastrarPedido("Bruno", "bruno@example.com", "456", "Rua Central",
-                "Araraquara", "14800-000", Eletronico, 1, 1200.0, "NORMAL", "PIX");
+                "Araraquara", "14800-000", Eletronico, 1, 1200.0, normal, "PIX");
         for (Pedido pedido : sistema.pedidos) {
             sistema.processarPedido(pedido);
             sistema.imprimirResumo(pedido);
