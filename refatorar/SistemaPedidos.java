@@ -109,17 +109,6 @@ public class SistemaPedidos {
         System.out.println("Etiqueta gerada");
     }
 
-    public void simularPedido(Cliente cliente, Endereco endereco, Categoria categoria, int quantidade,
-                              double precoUnitario, Entrega entrega, Pagamento pagamento) {
-        Pedido p = new Pedido(cliente, endereco, categoria,
-                              quantidade, precoUnitario, entrega, pagamento);
-        processarPedido(p);
-    }
-
-    public void metodoAntigo() {
-        System.out.println("Versao antiga do cadastro, nao utilizada");
-    }
-
     public static void main(String[] args) {
         SistemaPedidos sistema = new SistemaPedidos();
 
